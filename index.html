@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courtyard — a walkable painting</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100%;
+        background: #2a479f;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      #app { position: fixed; inset: 0; }
+      canvas { display: block; }
+
+      .hud {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        pointer-events: none;
+        z-index: 10;
+        color: #f5efe2;
+        text-shadow: 0 1px 6px rgba(15, 26, 64, 0.8);
+      }
+      .hud .hint {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        opacity: 0.85;
+      }
+      #modeBtn {
+        pointer-events: auto;
+        cursor: pointer;
+        border: 1px solid rgba(245, 239, 226, 0.55);
+        background: rgba(22, 38, 92, 0.55);
+        color: #f5efe2;
+        font-family: inherit;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        padding: 10px 22px;
+        border-radius: 999px;
+        backdrop-filter: blur(6px);
+        transition: background 0.2s, transform 0.1s;
+      }
+      #modeBtn:hover { background: rgba(34, 56, 130, 0.75); }
+      #modeBtn:active { transform: scale(0.97); }
+
+      #title {
+        position: fixed;
+        top: 22px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #f5efe2;
+        pointer-events: none;
+        z-index: 10;
+        text-shadow: 0 1px 8px rgba(15, 26, 64, 0.8);
+      }
+      #title h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: normal;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      #title p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        opacity: 0.75;
+        font-style: italic;
+      }
+
+      #walkOverlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        background: rgba(15, 26, 64, 0.35);
+        cursor: pointer;
+      }
+      #walkOverlay.visible { display: flex; }
+      #walkOverlay .card {
+        color: #f5efe2;
+        text-align: center;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        line-height: 2;
+        padding: 26px 40px;
+        border: 1px solid rgba(245, 239, 226, 0.4);
+        border-radius: 12px;
+        background: rgba(22, 38, 92, 0.6);
+        backdrop-filter: blur(8px);
+      }
+
+      .vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        background: radial-gradient(ellipse at center, transparent 62%, rgba(12, 22, 56, 0.42) 100%);
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BWl3ylIv.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="vignette"></div>
+    <div id="title">
+      <h1>The Courtyard</h1>
+      <p>a painting you can walk through</p>
+    </div>
+    <div class="hud">
+      <button id="modeBtn">Enter walk mode&ensp;·&ensp;V</button>
+      <div class="hint" id="hintText">drag to orbit &ensp;·&ensp; scroll to zoom</div>
+    </div>
+    <div id="walkOverlay">
+      <div class="card">
+        <strong>Click to walk</strong><br />
+        W A S D / arrows to move &ensp;·&ensp; mouse to look<br />
+        Esc to release the mouse &ensp;·&ensp; V for orbit view
+      </div>
+    </div>
+  </body>
+</html>
